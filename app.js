@@ -18,6 +18,52 @@ const SVG_WA = `<svg role="img" aria-hidden="true" viewBox="0 0 24 24" width="18
    oppure un SVG inline fornito da te. */
 
 /* ============================================================
+   ADMIN
+   ============================================================ */
+const ADMIN_PASSWORD = 'SecondaC2026';
+let isAdmin = false;
+
+function openAdminDialog() {
+  document.getElementById('admin-pwd-input').value = '';
+  document.getElementById('admin-error').classList.add('hidden');
+  document.getElementById('admin-dialog').classList.remove('hidden');
+  setTimeout(() => document.getElementById('admin-pwd-input').focus(), 50);
+}
+
+function closeAdminDialog() {
+  document.getElementById('admin-dialog').classList.add('hidden');
+}
+
+function confirmAdminLogin() {
+  const pwd = document.getElementById('admin-pwd-input').value;
+  if (pwd === ADMIN_PASSWORD) {
+    isAdmin = true;
+    closeAdminDialog();
+    renderItemsList();
+  } else {
+    document.getElementById('admin-error').classList.remove('hidden');
+    document.getElementById('admin-pwd-input').value = '';
+    document.getElementById('admin-pwd-input').focus();
+  }
+}
+
+function logoutAdmin() {
+  isAdmin = false;
+  renderItemsList();
+}
+
+async function deleteBookingRow(bookingId) {
+  if (!isAdmin) return;
+  if (!confirm('Eliminare questa prenotazione?')) return;
+  try {
+    await deleteBooking(bookingId);
+    await loadBookings();
+  } catch (err) {
+    alert('Errore durante la cancellazione: ' + (err?.message || String(err)));
+  }
+}
+
+/* ============================================================
    SCADENZE
    ============================================================ */
 const DEADLINE_VIDEO = new Date('2026-11-30T23:59:59');
@@ -318,7 +364,7 @@ async function loadBookings() {
     currentBookings = {};
     rows.forEach(r => {
       if (!currentBookings[r.item_id]) currentBookings[r.item_id] = [];
-      currentBookings[r.item_id].push({ slot: r.slot, family: r.family_name });
+      currentBookings[r.item_id].push({ slot: r.slot, family: r.family_name, id: r.id });
     });
   } catch (err) {
     currentBookings = {};
@@ -352,7 +398,10 @@ function renderItemsList() {
       const isFull      = totalBooked >= item.max_slots;
 
       const bookedHtml = booked.map(b =>
-        `<div class="item-booked">+ Famiglia ${esc(b.family)}</div>`
+        `<div class="item-booked">
+          <span>+ Famiglia ${esc(b.family)}</span>
+          ${isAdmin ? `<button class="btn-del" onclick="deleteBookingRow(${b.id})" title="Elimina prenotazione">×</button>` : ''}
+        </div>`
       ).join('');
 
       let actionHtml;
@@ -376,6 +425,13 @@ function renderItemsList() {
         </div>`;
     });
   });
+
+  html += `
+    <div class="admin-footer">
+      <button class="admin-link${isAdmin ? ' admin-active' : ''}" onclick="${isAdmin ? 'logoutAdmin()' : 'openAdminDialog()'}">
+        ${isAdmin ? 'Esci da modalità admin' : 'Accesso rappresentanti'}
+      </button>
+    </div>`;
 
   listEl.innerHTML = html;
 }
@@ -483,6 +539,12 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') closeModal();
+  });
+
+  document.getElementById('admin-cancel').addEventListener('click', closeAdminDialog);
+  document.getElementById('admin-confirm').addEventListener('click', confirmAdminLogin);
+  document.getElementById('admin-pwd-input').addEventListener('keydown', e => {
+    if (e.key === 'Enter') confirmAdminLogin();
   });
 
   document.getElementById('booking-cancel').addEventListener('click', closeBookingDialog);

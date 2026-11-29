@@ -126,6 +126,21 @@
     </div>
   </div>
 
+  <!-- ADMIN DIALOG -->
+  <div id="admin-dialog" class="booking-dialog hidden" role="dialog" aria-modal="true">
+    <div class="booking-box">
+      <h3>Accesso rappresentanti</h3>
+      <p style="font-size:0.82rem;color:var(--txt-muted);margin-bottom:1rem;">Inserisci la password per gestire le prenotazioni.</p>
+      <label for="admin-pwd-input">Password:</label>
+      <input type="password" id="admin-pwd-input" maxlength="50" placeholder="••••••••">
+      <div class="booking-actions">
+        <button id="admin-cancel" class="btn btn-sec">Annulla</button>
+        <button id="admin-confirm" class="btn btn-pri">Entra</button>
+      </div>
+      <p id="admin-error" class="booking-error hidden" role="alert">Password errata. Riprova.</p>
+    </div>
+  </div>
+
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
   <script src="supabase-client.js"></script>
   <script src="app.js"></script>

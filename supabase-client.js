@@ -43,11 +43,20 @@ const supabaseClient = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 async function fetchAllBookings() {
   const { data, error } = await supabaseClient
     .from('bookings')
-    .select('item_id, slot, family_name')
+    .select('id, item_id, slot, family_name')
     .order('booked_at', { ascending: true });
 
   if (error) throw error;
   return data || [];
+}
+
+/* Elimina una prenotazione per id (solo admin) */
+async function deleteBooking(id) {
+  const { error } = await supabaseClient
+    .from('bookings')
+    .delete()
+    .eq('id', id);
+  if (error) throw error;
 }
 
 /* Tenta di prenotare un item, provando slot 1 poi slot 2 (per item multi-famiglia).
