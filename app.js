@@ -167,7 +167,9 @@ let bookingPollTimer = null;
 
 function openModal(type) {
   if (type === 'presepe') {
-    window.open(SONDAGGIO_WA_LINK, '_blank', 'noopener,noreferrer');
+    if (SONDAGGIO_WA_LINK && !SONDAGGIO_WA_LINK.startsWith('__')) {
+      window.open(SONDAGGIO_WA_LINK, '_blank', 'noopener,noreferrer');
+    }
     return;
   }
 
