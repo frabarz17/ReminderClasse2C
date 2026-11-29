@@ -247,7 +247,6 @@ function renderVideoModal() {
     </div>
 
     <span class="section-label">Dove inviare</span>
-    <p style="font-size:0.88rem;margin-bottom:10px;">Invia il video a <strong>Michela Rossini</strong> su WhatsApp:</p>
     <a href="https://wa.me/${MICHELA_WA_NUMBER}" class="btn btn-wa btn-full" target="_blank" rel="noopener noreferrer">
       ${SVG_WA} Scrivi a Michela su WhatsApp
     </a>
