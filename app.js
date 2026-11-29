@@ -328,13 +328,14 @@ function renderQuotaModal() {
         </div>
         <span class="pay-arr">→</span>
       </a>
-      <div class="pay-row">
+      <a class="pay-row" href="https://wa.me/${MICHELA_WA_NUMBER}" target="_blank" rel="noopener noreferrer">
         <div class="pay-icon"><img src="icons/iconCash.png" alt="Contanti"></div>
         <div>
           <div class="pay-name">Contanti</div>
-          <div class="pay-detail">Busta chiusa con il nome a <strong>Giorgia</strong> a scuola</div>
+          <div class="pay-detail">Busta chiusa con il nome del bambino a <strong>Giorgia Barzanò</strong> in classe — poi avvisa Le rappresentanti su WhatsApp</div>
         </div>
-      </div>
+        <span class="pay-arr">→</span>
+      </a>
     </div>
   `;
 }
