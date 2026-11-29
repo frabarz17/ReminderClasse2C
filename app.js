@@ -1,11 +1,11 @@
 /* ============================================================
    PLACEHOLDER — compilare prima del deploy
    ============================================================ */
-const MICHELA_WA_NUMBER = '__NUMERO_MICHELA__';     // es: 393XXXXXXXXX (senza +)
+const MICHELA_WA_NUMBER = '393490702133';
 const SATISPAY_LINK     = 'https://web.satispay.com/download/qrcode/S6Y-CON--D4B34623-5743-4050-95B0-21363B08D3D2?';
 const PAYPAL_LINK       = 'https://paypal.me/FrancescoB767';
 const REVOLUT_LINK      = 'https://revolut.me/mrossini76';
-const SONDAGGIO_WA_LINK = '__LINK_SONDAGGIO_WA__';  // link al sondaggio WhatsApp
+const SONDAGGIO_WA_LINK = 'https://chat.whatsapp.com/B9qXvJEvZL4Cd7Yp6UHx6P?s=cl&p=i&iam=2';
 
 /* ============================================================
    SVG ICONE (inline)
@@ -295,11 +295,11 @@ function renderQuotaModal() {
         <span class="stat-lbl">quota a famiglia</span>
       </div>
       <div class="stat-box stat-box--g">
-        <span class="stat-val">4 dic.</span>
+        <span class="stat-val stat-val--date">4 Dicembre</span>
         <span class="stat-lbl">scadenza pagamento</span>
       </div>
       <div class="stat-box stat-box--v">
-        <span class="stat-val">12 dic.</span>
+        <span class="stat-val stat-val--date">12 Dicembre</span>
         <span class="stat-lbl">data della festa</span>
       </div>
     </div>
