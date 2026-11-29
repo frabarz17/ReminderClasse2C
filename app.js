@@ -360,7 +360,7 @@ function renderPortareModal() {
     </div>
 
     <div class="list-footer">
-      Per modificare una prenotazione gia effettuata contatta <strong>Michela Rossini</strong>.
+      Per modificare una prenotazione gia effettuata contatta <strong>Le rappresentanti</strong>.
     </div>
   `;
 }

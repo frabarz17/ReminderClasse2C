@@ -134,7 +134,7 @@ main {
    ============================================================ */
 .card {
   border-radius: 20px;
-  padding: 20px 20px 16px;
+  padding: 20px 20px 0; /* il bottom padding è gestito dalla fascia footer */
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -243,24 +243,39 @@ main {
 .card--video .card-desc,
 .card--presepe .card-desc { color: var(--txt-inv-muted); }
 
-/* Footer CTA */
+/* Fascia CTA — integrata in fondo alla card */
 .card-foot {
+  margin: 8px -20px 0;
+  padding: 13px 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 0.72rem;
-  font-weight: 600;
+  font-size: 0.84rem;
+  font-weight: 700;
   letter-spacing: 0.01em;
 }
 
+/* Card chiare → fascia verde natale */
 .card--quota .card-foot,
-.card--portare .card-foot { color: var(--txt-muted); }
+.card--portare .card-foot {
+  background: linear-gradient(100deg, #1C3D28, #2D5A3A);
+  color: rgba(255, 255, 255, 0.92);
+}
 
-.card--video .card-foot,
-.card--presepe .card-foot { color: var(--txt-inv-muted); }
+/* Card verde scuro → fascia oro caldo */
+.card--video .card-foot {
+  background: linear-gradient(100deg, #9A7220, #C89A3C);
+  color: rgba(28, 61, 40, 0.95);
+}
+
+/* Card bordeaux → fascia oro caldo */
+.card--presepe .card-foot {
+  background: linear-gradient(100deg, #9A7220, #C89A3C);
+  color: rgba(58, 21, 34, 0.95);
+}
 
 .arr { font-size: 1rem; transition: transform 0.15s; }
-.card:hover .arr { transform: translateX(3px); }
+.card:hover .arr { transform: translateX(4px); }
 
 /* ============================================================
    COUNTDOWN SULLA CARD (card--video)
@@ -330,8 +345,9 @@ main {
 footer {
   text-align: center;
   padding: 1.25rem 1rem 2.5rem;
-  font-size: 0.75rem;
-  color: rgba(255, 255, 255, 0.60);
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.85);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
 }
 
 /* ============================================================
@@ -686,6 +702,14 @@ a.pay-row:hover { background: var(--border); }
   min-width: 1.5rem;
   padding-top: 2px;
   flex-shrink: 0;
+}
+
+/* Descrizione Card 3 — più grande e leggibile */
+.card--portare .card-desc {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--txt);
+  line-height: 1.4;
 }
 
 .item-info { flex: 1; min-width: 0; }
