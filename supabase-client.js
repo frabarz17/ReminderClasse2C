@@ -33,8 +33,8 @@
    Supabase Dashboard > Table Editor > bookings > trova la riga > elimina
    ============================================================ */
 
-const SUPABASE_URL      = 'https://__YOUR_PROJECT_ID__.supabase.co';  // ← SOSTITUIRE
-const SUPABASE_ANON_KEY = '__YOUR_ANON_PUBLIC_KEY__';                  // ← SOSTITUIRE
+const SUPABASE_URL      = 'https://kyznkscrufgsmokexfxg.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_nJQoZjksrFD_C_RFpOFvUQ_oKCHWOyx';
 
 const { createClient } = supabase;
 const supabaseClient = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
