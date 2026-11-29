@@ -2,10 +2,10 @@
    PLACEHOLDER — compilare prima del deploy
    ============================================================ */
 const MICHELA_WA_NUMBER = '__NUMERO_MICHELA__';     // es: 393XXXXXXXXX (senza +)
-const SATISPAY_USERNAME  = '@__SATISPAY_USERNAME__';
-const PAYPAL_LINK        = '__PAYPAL_LINK__';        // es: paypal.me/NomeCognome
-const REVOLUT_LINK       = '__REVOLUT_LINK__';       // es: revolut.me/nome
-const SONDAGGIO_WA_LINK  = '__LINK_SONDAGGIO_WA__';  // link al sondaggio WhatsApp
+const SATISPAY_LINK     = 'https://web.satispay.com/download/qrcode/S6Y-CON--D4B34623-5743-4050-95B0-21363B08D3D2?';
+const PAYPAL_LINK       = 'https://paypal.me/FrancescoB767';
+const REVOLUT_LINK      = 'https://revolut.me/mrossini76';
+const SONDAGGIO_WA_LINK = '__LINK_SONDAGGIO_WA__';  // link al sondaggio WhatsApp
 
 /* ============================================================
    SVG ICONE (inline)
@@ -304,30 +304,32 @@ function renderQuotaModal() {
 
     <span class="section-label">Come pagare</span>
     <div class="pay-rows">
-      <div class="pay-row">
-        <div class="pay-icon pay-icon--satispay">SAT</div>
+      <a class="pay-row" href="${SATISPAY_LINK}" target="_blank" rel="noopener noreferrer">
+        <div class="pay-icon"><img src="icons/iconSatispay.png" alt="Satispay"></div>
         <div>
           <div class="pay-name">Satispay</div>
-          <div class="pay-detail">${esc(SATISPAY_USERNAME)}</div>
+          <div class="pay-detail">Tocca per aprire Satispay</div>
         </div>
-      </div>
-      <div class="pay-row">
-        <div class="pay-icon pay-icon--paypal">PP</div>
+        <span class="pay-arr">→</span>
+      </a>
+      <a class="pay-row" href="${PAYPAL_LINK}" target="_blank" rel="noopener noreferrer">
+        <div class="pay-icon"><img src="icons/iconPayPal.png" alt="PayPal"></div>
         <div>
           <div class="pay-name">PayPal</div>
-          <div class="pay-detail">${esc(PAYPAL_LINK)}</div>
+          <div class="pay-detail">Tocca per aprire PayPal</div>
         </div>
-      </div>
-      <div class="pay-row">
-        <div class="pay-icon pay-icon--revolut">REV</div>
+        <span class="pay-arr">→</span>
+      </a>
+      <a class="pay-row" href="${REVOLUT_LINK}" target="_blank" rel="noopener noreferrer">
+        <div class="pay-icon"><img src="icons/iconRevolut.webp" alt="Revolut"></div>
         <div>
           <div class="pay-name">Revolut</div>
-          <div class="pay-detail">${esc(REVOLUT_LINK)}</div>
-          <div class="pay-tag">Accetta anche carta senza registrazione</div>
+          <div class="pay-detail">Accetta anche carta senza registrazione</div>
         </div>
-      </div>
+        <span class="pay-arr">→</span>
+      </a>
       <div class="pay-row">
-        <div class="pay-icon pay-icon--contanti">CSH</div>
+        <div class="pay-icon"><img src="icons/iconCash.png" alt="Contanti"></div>
         <div>
           <div class="pay-name">Contanti</div>
           <div class="pay-detail">Busta chiusa con il nome a <strong>Giorgia</strong> a scuola</div>
