@@ -1,0 +1,781 @@
+/* ============================================================
+   VARIABILI
+   ============================================================ */
+:root {
+  --bg:               #E9E5DC;
+
+  /* Card dark */
+  --c-dark-green:     #0C1E12;
+  --c-dark-red:       #190C0F;
+
+  /* Card light */
+  --c-light:          #FFFFFF;
+
+  /* Testo su card chiare */
+  --txt:              #111111;
+  --txt-muted:        #888880;
+
+  /* Testo su card scure */
+  --txt-inv:          rgba(255,255,255,0.88);
+  --txt-inv-muted:    rgba(255,255,255,0.38);
+
+  /* Numeri grandi */
+  --num-green:        #AEDAB8;   /* countdown su verde scuro */
+  --num-rose:         #D9ACAD;   /* data su rosso scuro */
+
+  /* UI / modali */
+  --green:            #1E6638;
+  --green-bg:         #EAF4EE;
+  --red:              #8C1E1E;
+  --red-bg:           #F9EAEA;
+  --gold:             #9A7318;
+  --gold-bg:          #FAF4E4;
+  --border:           #DDD9D2;
+  --surface:          #F5F2ED;
+}
+
+/* ============================================================
+   RESET
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Space Grotesk', sans-serif;
+  background: var(--bg);
+  color: var(--txt);
+  min-height: 100vh;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+header {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 1.25rem;
+}
+
+.header-eyebrow {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--txt-muted);
+  margin-bottom: 0.3rem;
+}
+
+header h1 {
+  font-size: clamp(1.75rem, 4.5vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1;
+  color: var(--txt);
+}
+
+/* ============================================================
+   BENTO GRID
+   ============================================================ */
+main {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 1.25rem 3rem;
+}
+
+.bento-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  grid-template-rows: 290px 215px;
+  gap: 11px;
+}
+
+.card--video   { grid-column: 1; grid-row: 1; }
+.card--quota   { grid-column: 2; grid-row: 1; }
+.card--portare { grid-column: 1; grid-row: 2; }
+.card--presepe { grid-column: 2; grid-row: 2; }
+
+@media (max-width: 640px) {
+  .bento-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 9px;
+  }
+  .card { min-height: 170px; }
+}
+
+@media (max-width: 360px) {
+  .bento-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
+  .card { min-height: 160px; }
+}
+
+/* ============================================================
+   CARD BASE
+   ============================================================ */
+.card {
+  border-radius: 20px;
+  padding: 20px 20px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: transform 0.17s ease;
+  outline: none;
+  user-select: none;
+  overflow: hidden;
+}
+
+@media (hover: hover) {
+  .card:hover { transform: scale(1.016); }
+}
+
+.card:focus-visible {
+  outline: 2.5px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* Varianti chiare */
+.card--quota,
+.card--portare {
+  background: var(--c-light);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.07), 0 0 0 1px rgba(0,0,0,0.04);
+}
+
+/* Varianti scure */
+.card--video   { background: var(--c-dark-green); }
+.card--presepe { background: var(--c-dark-red); }
+
+/* ============================================================
+   CARD PARTI INTERNE
+   ============================================================ */
+.card-eyebrow {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.card--quota .card-eyebrow,
+.card--portare .card-eyebrow { color: var(--txt-muted); }
+
+.card--video .card-eyebrow,
+.card--presepe .card-eyebrow { color: var(--txt-inv-muted); }
+
+/* Body: occupa lo spazio centrale */
+.card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 4px 0 6px;
+}
+
+/* Numero grande (€20, 28, 19) */
+.card-big-num {
+  font-size: clamp(2.8rem, 7vw, 5rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.card--quota .card-big-num,
+.card--portare .card-big-num { color: var(--txt); }
+
+.card--presepe .card-big-num { color: var(--num-rose); }
+
+/* Descrizione piccola */
+.card-desc {
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.card--quota .card-desc,
+.card--portare .card-desc { color: var(--txt-muted); }
+
+.card--video .card-desc,
+.card--presepe .card-desc { color: var(--txt-inv-muted); }
+
+/* Footer CTA */
+.card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.card--quota .card-foot,
+.card--portare .card-foot { color: var(--txt-muted); }
+
+.card--video .card-foot,
+.card--presepe .card-foot { color: var(--txt-inv-muted); }
+
+.arr { font-size: 1rem; transition: transform 0.15s; }
+.card:hover .arr { transform: translateX(3px); }
+
+/* ============================================================
+   COUNTDOWN SULLA CARD (card--video)
+   ============================================================ */
+.card-countdown {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.ccd-unit {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+}
+
+.ccd-num {
+  font-size: clamp(1.6rem, 4.5vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--num-green);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.ccd-lbl {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--txt-inv-muted);
+  margin-right: 4px;
+}
+
+.ccd-sep {
+  font-size: 1.3rem;
+  color: var(--txt-inv-muted);
+  line-height: 1;
+  margin: 0 1px;
+  align-self: center;
+  position: relative;
+  top: -2px;
+}
+
+@media (max-width: 640px) {
+  .ccd-sep { display: none; }
+  .ccd-lbl { margin-right: 6px; }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.35; }
+}
+
+.ccd-num--urgent { animation: blink 1s ease-in-out infinite; }
+
+.card-countdown-expired {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--num-green);
+  line-height: 1.4;
+}
+
+/* ============================================================
+   FOOTER PAGINA
+   ============================================================ */
+footer {
+  text-align: center;
+  padding: 1.25rem 1rem 2.5rem;
+  font-size: 0.75rem;
+  color: var(--txt-muted);
+}
+
+/* ============================================================
+   UTILITÀ
+   ============================================================ */
+.hidden { display: none !important; }
+
+/* ============================================================
+   MODAL OVERLAY
+   ============================================================ */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 100;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+@media (min-width: 641px) {
+  .modal-overlay { align-items: center; padding: 1rem; }
+}
+
+.modal-container {
+  background: #FFFFFF;
+  border-radius: 24px 24px 0 0;
+  width: 100%;
+  max-width: 640px;
+  max-height: 92vh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  animation: slideUp 0.2s ease;
+}
+
+@media (min-width: 641px) {
+  .modal-container { border-radius: 24px; max-height: 86vh; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(40px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+.modal-topbar {
+  position: sticky;
+  top: 0;
+  background: #FFFFFF;
+  z-index: 10;
+  display: flex;
+  justify-content: flex-end;
+  padding: 14px 14px 0;
+}
+
+.modal-close {
+  background: var(--surface);
+  border: none;
+  border-radius: 50%;
+  width: 30px; height: 30px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  color: var(--txt-muted);
+  transition: background 0.14s;
+}
+
+.modal-close:hover { background: var(--border); }
+
+#modal-content { padding: 6px 22px 26px; }
+
+/* ============================================================
+   MODAL — TIPOGRAFIA
+   ============================================================ */
+.modal-title {
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--txt);
+  margin-bottom: 2px;
+}
+
+.modal-sub {
+  font-size: 0.83rem;
+  color: var(--txt-muted);
+  margin-bottom: 0.75rem;
+}
+
+.section-label {
+  display: block;
+  font-size: 0.63rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--txt-muted);
+  margin: 1.4rem 0 0.55rem;
+}
+
+.note-box {
+  background: var(--gold-bg);
+  border-left: 3px solid #C0A030;
+  padding: 10px 13px;
+  border-radius: 0 10px 10px 0;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  margin-top: 10px;
+}
+
+/* ============================================================
+   MODAL — COUNTDOWN GRANDE
+   ============================================================ */
+.modal-countdown {
+  display: flex;
+  gap: 7px;
+  margin: 12px 0;
+}
+
+.mcd-unit {
+  flex: 1;
+  background: var(--red-bg);
+  border-radius: 14px;
+  padding: 14px 6px 10px;
+  text-align: center;
+  min-width: 52px;
+  transition: background 0.3s;
+}
+
+.mcd-num {
+  display: block;
+  font-size: clamp(1.7rem, 6vw, 2.5rem);
+  font-weight: 700;
+  color: var(--red);
+  letter-spacing: -0.02em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.mcd-lbl {
+  display: block;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--txt-muted);
+  margin-top: 5px;
+}
+
+.mcd-unit--urgent { background: #FEF0E5; }
+.mcd-unit--urgent .mcd-num {
+  animation: blink 1s ease-in-out infinite;
+  color: #C04810;
+}
+
+.modal-expired {
+  background: var(--green-bg);
+  color: var(--green);
+  border-radius: 14px;
+  padding: 14px 16px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: center;
+  margin: 12px 0;
+}
+
+/* ============================================================
+   MODAL — ISTRUZIONI A STEP
+   ============================================================ */
+.steps-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.steps-list li {
+  display: flex;
+  gap: 11px;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  align-items: flex-start;
+}
+
+.step-n {
+  background: var(--red-bg);
+  color: var(--red);
+  font-weight: 700;
+  font-size: 0.7rem;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* ============================================================
+   BOTTONI
+   ============================================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border-radius: 11px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: opacity 0.14s, transform 0.1s;
+  line-height: 1;
+}
+
+.btn-full    { width: 100%; }
+.btn:active  { transform: scale(0.97); }
+.btn:hover   { opacity: 0.84; }
+.btn:disabled{ opacity: 0.4; cursor: not-allowed; transform: none; }
+
+.btn-wa  { background: #25D366; color: #FFFFFF; }
+.btn-pri { background: var(--green); color: #FFFFFF; }
+.btn-sec { background: var(--surface); color: var(--txt); }
+
+/* ============================================================
+   MODAL — STATISTICHE / RIQUADRI
+   ============================================================ */
+.stats-row {
+  display: flex;
+  gap: 7px;
+  margin: 12px 0;
+}
+
+.stat-box {
+  flex: 1;
+  border-radius: 13px;
+  padding: 13px 10px;
+  text-align: center;
+}
+
+.stat-box--r { background: var(--red-bg);  }
+.stat-box--g { background: var(--gold-bg); }
+.stat-box--v { background: var(--green-bg); }
+
+.stat-val {
+  display: block;
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.stat-box--r .stat-val { color: var(--red);  }
+.stat-box--g .stat-val { color: #8A6010; }
+.stat-box--v .stat-val { color: var(--green); }
+
+.stat-lbl {
+  display: block;
+  font-size: 0.65rem;
+  color: var(--txt-muted);
+  margin-top: 4px;
+}
+
+/* ============================================================
+   MODAL — PAGAMENTI
+   ============================================================ */
+.pay-rows { display: flex; flex-direction: column; gap: 7px; }
+
+.pay-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 13px;
+  background: var(--surface);
+  border-radius: 11px;
+  font-size: 0.88rem;
+}
+
+/* Badge testuale per ogni servizio — il logo/icona può essere aggiunto
+   come <img> dentro .pay-icon dal gestore del sito */
+.pay-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  /* Colore specifico per servizio */
+}
+
+.pay-icon--satispay { background: #E5F5EC; color: #1A6B3A; }
+.pay-icon--paypal   { background: #E5EEF8; color: #1A3B75; }
+.pay-icon--revolut  { background: #111111; color: #FFFFFF; }
+.pay-icon--contanti { background: var(--border); color: var(--txt-muted); }
+
+.pay-icon img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+.pay-name   { font-weight: 600; line-height: 1.2; }
+.pay-detail { font-size: 0.8rem; color: var(--txt-muted); margin-top: 1px; }
+.pay-tag    { font-size: 0.72rem; color: var(--green); font-weight: 600; }
+
+/* ============================================================
+   MODAL — LISTA PRENOTAZIONI
+   ============================================================ */
+.allergy-banner {
+  background: var(--gold-bg);
+  border: 1px solid #DCBC60;
+  border-radius: 11px;
+  padding: 11px 13px;
+  font-size: 0.83rem;
+  line-height: 1.55;
+}
+
+.cat-header {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--txt-muted);
+  margin: 1.4rem 0 0.5rem;
+  padding-bottom: 6px;
+  border-bottom: 1.5px solid var(--border);
+}
+
+.item-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 8px 0;
+  border-bottom: 1px solid #F0EDE8;
+  font-size: 0.86rem;
+}
+
+.item-num {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--txt-muted);
+  min-width: 1.5rem;
+  padding-top: 2px;
+  flex-shrink: 0;
+}
+
+.item-info { flex: 1; min-width: 0; }
+.item-name { font-weight: 600; line-height: 1.3; }
+.item-desc { font-size: 0.75rem; color: var(--txt-muted); margin-top: 1px; }
+
+.item-booked {
+  font-size: 0.74rem;
+  color: var(--green);
+  font-weight: 600;
+  margin-top: 3px;
+}
+
+.item-action { flex-shrink: 0; }
+
+.btn-prenota {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 7px;
+  border: 1.5px solid #A8D2B4;
+  background: var(--green-bg);
+  color: var(--green);
+  cursor: pointer;
+  transition: background 0.13s, color 0.13s;
+  white-space: nowrap;
+}
+
+.btn-prenota:hover   { background: var(--green); color: white; border-color: var(--green); }
+.btn-prenota:disabled{ opacity: 0.4; cursor: not-allowed; }
+
+.item-full-txt {
+  font-size: 0.7rem;
+  color: var(--txt-muted);
+  font-style: italic;
+}
+
+.list-loading {
+  text-align: center;
+  padding: 32px;
+  color: var(--txt-muted);
+  font-size: 0.86rem;
+}
+
+.list-footer {
+  margin-top: 1.4rem;
+  padding: 10px 13px;
+  background: var(--surface);
+  border-radius: 10px;
+  font-size: 0.77rem;
+  color: var(--txt-muted);
+  line-height: 1.5;
+}
+
+/* ============================================================
+   MODAL — PRESEPE VIVENTE
+   ============================================================ */
+.presepe-num {
+  font-size: clamp(4rem, 15vw, 6.5rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: var(--txt);
+  line-height: 1;
+  margin: 1rem 0 2px;
+}
+
+.presepe-month {
+  font-size: 0.88rem;
+  color: var(--txt-muted);
+  margin-bottom: 1.4rem;
+}
+
+/* ============================================================
+   BOOKING DIALOG
+   ============================================================ */
+.booking-dialog {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.42);
+  padding: 1rem;
+}
+
+.booking-box {
+  background: white;
+  border-radius: 20px;
+  padding: 22px;
+  width: 100%;
+  max-width: 370px;
+  box-shadow: 0 20px 56px rgba(0,0,0,0.2);
+}
+
+.booking-box h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 3px;
+}
+
+#booking-item-name {
+  font-size: 0.82rem;
+  color: var(--txt-muted);
+  margin-bottom: 1rem;
+}
+
+.booking-box label {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.booking-box input[type="text"] {
+  width: 100%;
+  padding: 10px 11px;
+  border: 1.5px solid var(--border);
+  border-radius: 9px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1rem;
+  margin-bottom: 13px;
+  outline: none;
+  color: var(--txt);
+  transition: border-color 0.14s;
+}
+
+.booking-box input[type="text"]:focus { border-color: var(--green); }
+
+.booking-actions { display: flex; gap: 9px; justify-content: flex-end; }
+
+.booking-error {
+  margin-top: 11px;
+  padding: 9px 13px;
+  background: var(--red-bg);
+  color: var(--red);
+  border-radius: 9px;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
