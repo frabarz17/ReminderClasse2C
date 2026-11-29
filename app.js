@@ -74,37 +74,35 @@ const DEADLINE_QUOTA = new Date('2026-12-04T23:59:59');
    ============================================================ */
 const ITEMS = [
   // ---- SALATO ----
-  { id: 1,  cat: 'Salato',              name: 'Focaccia bianca',                              desc: '2 teglie grandi già tagliate',                                                                                                           max_slots: 1 },
-  { id: 2,  cat: 'Salato',              name: 'Pizza rossa',                                   desc: '2 teglie grandi già tagliate',                                                                                                           max_slots: 1 },
-  { id: 3,  cat: 'Salato',              name: 'Pizzette da forno',                             desc: 'circa 40 pz',                                                                                                                            max_slots: 2 },
-  { id: 4,  cat: 'Salato',              name: 'Panini al latte farciti al prosciutto',         desc: 'circa 40 pz',                                                                                                                            max_slots: 2 },
-  { id: 5,  cat: 'Salato',              name: 'Panini al latte farciti formaggio/mortadella',  desc: 'circa 40 pz',                                                                                                                            max_slots: 2 },
-  { id: 6,  cat: 'Salato',              name: 'Tramezzini misti',                              desc: 'circa 20 triangolini',                                                                                                                   max_slots: 1 },
-  { id: 7,  cat: 'Salato',              name: 'Torta salata',                                  desc: '2 teglie già tagliate a quadrotti',                                                                                                      max_slots: 1 },
-  { id: 8,  cat: 'Salato',              name: 'Rustici / sfogliatine salate',                  desc: 'circa 40-50 pz',                                                                                                                         max_slots: 1 },
-  { id: 9,  cat: 'Salato',              name: 'Snack secchi',                                  desc: '4-5 pacchi di taralli, grissini o salatini',                                                                                             max_slots: 1 },
-  { id: 10, cat: 'Salato',              name: 'Pop-corn e patatine',                           desc: '4-5 buste grandi',                                                                                                                       max_slots: 1 },
-  // ---- DOLCE E FRUTTA ----
-  { id: 11, cat: 'Dolce e Frutta',      name: 'Torta semplice',                               desc: 'ciambellone o torta allo yogurt, già tagliata',                                                                                          max_slots: 1 },
-  { id: 12, cat: 'Dolce e Frutta',      name: 'Torta al cioccolato',                          desc: 'senza creme, già tagliata',                                                                                                              max_slots: 1 },
-  { id: 13, cat: 'Dolce e Frutta',      name: 'Crostata alla marmellata',                     desc: '2 crostate già tagliate',                                                                                                                max_slots: 1 },
-  { id: 14, cat: 'Dolce e Frutta',      name: 'Panettone',                                    desc: '2 confezioni',                                                                                                                           max_slots: 1 },
-  { id: 15, cat: 'Dolce e Frutta',      name: 'Pandoro',                                      desc: '2 confezioni',                                                                                                                           max_slots: 1 },
-  { id: 16, cat: 'Dolce e Frutta',      name: 'Frutta fresca pratica',                        desc: '2-3 kg di mandarini o banane',                                                                                                           max_slots: 1 },
-  { id: 17, cat: 'Dolce e Frutta',      name: 'Frutta pronta da mangiare (spiedini)',         desc: 'frutta già infilzata su spiedini',                                                                                                       max_slots: 1 },
+  { id: 1,  cat: 'Salato',             name: 'Focaccia bianca',                              desc: '2 teglie grandi già tagliate',                                                                                                           max_quantity: 2, unit: 'teglia'      },
+  { id: 2,  cat: 'Salato',             name: 'Pizza rossa',                                  desc: '2 teglie grandi già tagliate',                                                                                                           max_quantity: 2, unit: 'teglia'      },
+  { id: 3,  cat: 'Salato',             name: 'Pizzette da forno',                            desc: 'circa 40 pz',                                                                                                                            max_quantity: 2, unit: 'porzione'    },
+  { id: 4,  cat: 'Salato',             name: 'Panini al latte farciti al prosciutto',        desc: 'circa 40 pz',                                                                                                                            max_quantity: 2, unit: 'porzione'    },
+  { id: 5,  cat: 'Salato',             name: 'Panini al latte farciti formaggio/mortadella', desc: 'circa 40 pz',                                                                                                                            max_quantity: 2, unit: 'porzione'    },
+  { id: 6,  cat: 'Salato',             name: 'Tramezzini misti',                             desc: 'circa 20 triangolini',                                                                                                                   max_quantity: 1, unit: 'porzione'    },
+  { id: 7,  cat: 'Salato',             name: 'Torta salata',                                 desc: '2 teglie già tagliate a quadrotti',                                                                                                      max_quantity: 2, unit: 'teglia'      },
+  { id: 8,  cat: 'Salato',             name: 'Rustici / sfogliatine salate',                 desc: 'circa 40-50 pz',                                                                                                                         max_quantity: 1, unit: 'porzione'    },
+  { id: 9,  cat: 'Salato',             name: 'Snack secchi',                                 desc: '4-5 pacchi di taralli, grissini o salatini',                                                                                             max_quantity: 4, unit: 'pacco'       },
+  { id: 10, cat: 'Salato',             name: 'Pop-corn e patatine',                          desc: '4-5 buste grandi',                                                                                                                       max_quantity: 4, unit: 'busta'       },
+  // ---- DOLCE ----
+  { id: 11, cat: 'Dolce',              name: 'Torta semplice',                               desc: 'ciambellone o torta allo yogurt, già tagliata',                                                                                          max_quantity: 1, unit: 'torta'       },
+  { id: 12, cat: 'Dolce',              name: 'Torta al cioccolato',                          desc: 'senza creme, già tagliata',                                                                                                              max_quantity: 1, unit: 'torta'       },
+  { id: 13, cat: 'Dolce',              name: 'Crostata alla marmellata',                     desc: '2 crostate già tagliate',                                                                                                                max_quantity: 2, unit: 'crostata'    },
+  { id: 14, cat: 'Dolce',              name: 'Panettone',                                    desc: '2 confezioni',                                                                                                                           max_quantity: 2, unit: 'confezione'  },
+  { id: 15, cat: 'Dolce',              name: 'Pandoro',                                      desc: '2 confezioni',                                                                                                                           max_quantity: 2, unit: 'confezione'  },
   // ---- BEVANDE ----
-  { id: 18, cat: 'Bevande',             name: 'Acqua naturale',                               desc: '4 casse da 6 bottiglie',                                                                                                                 max_slots: 1 },
-  { id: 19, cat: 'Bevande',             name: 'Acqua frizzante',                              desc: '4 casse da 6 bottiglie',                                                                                                                 max_slots: 1 },
-  { id: 20, cat: 'Bevande',             name: 'Succhi di frutta brick con cannuccia',         desc: '5 confezioni multiple',                                                                                                                  max_slots: 1 },
-  { id: 21, cat: 'Bevande',             name: 'The freddo brick con cannuccia',               desc: '5 confezioni multiple',                                                                                                                  max_slots: 1 },
-  { id: 22, cat: 'Bevande',             name: 'Bibite — posto A',                             desc: '5 bottiglie grandi',                                                                                                                     max_slots: 1 },
-  { id: 23, cat: 'Bevande',             name: 'Bibite — posto B',                             desc: '5 bottiglie grandi',                                                                                                                     max_slots: 1 },
-  { id: 24, cat: 'Bevande',             name: 'Prosecco — posto A',                           desc: '3 bottiglie',                                                                                                                            max_slots: 1 },
-  { id: 25, cat: 'Bevande',             name: 'Prosecco — posto B',                           desc: '3 bottiglie',                                                                                                                            max_slots: 1 },
-  { id: 26, cat: 'Bevande',             name: 'Prosecco — posto C',                           desc: '3 bottiglie',                                                                                                                            max_slots: 1 },
+  { id: 16, cat: 'Bevande',            name: 'Acqua naturale',                               desc: '4 casse da 6 bottiglie',                                                                                                                 max_quantity: 4, unit: 'cassa'       },
+  { id: 17, cat: 'Bevande',            name: 'Acqua frizzante',                              desc: '4 casse da 6 bottiglie',                                                                                                                 max_quantity: 4, unit: 'cassa'       },
+  { id: 18, cat: 'Bevande',            name: 'Succhi di frutta brick con cannuccia',         desc: '5 confezioni multiple',                                                                                                                  max_quantity: 5, unit: 'confezione'  },
+  { id: 19, cat: 'Bevande',            name: 'The freddo brick con cannuccia',               desc: '5 confezioni multiple',                                                                                                                  max_quantity: 5, unit: 'confezione'  },
+  { id: 20, cat: 'Bevande',            name: 'Bibite — posto A',                             desc: '5 bottiglie grandi',                                                                                                                     max_quantity: 5, unit: 'bottiglia'   },
+  { id: 21, cat: 'Bevande',            name: 'Bibite — posto B',                             desc: '5 bottiglie grandi',                                                                                                                     max_quantity: 5, unit: 'bottiglia'   },
+  { id: 22, cat: 'Bevande',            name: 'Prosecco — posto A',                           desc: '3 bottiglie',                                                                                                                            max_quantity: 3, unit: 'bottiglia'   },
+  { id: 23, cat: 'Bevande',            name: 'Prosecco — posto B',                           desc: '3 bottiglie',                                                                                                                            max_quantity: 3, unit: 'bottiglia'   },
+  { id: 24, cat: 'Bevande',            name: 'Prosecco — posto C',                           desc: '3 bottiglie',                                                                                                                            max_quantity: 3, unit: 'bottiglia'   },
   // ---- TAVOLA E LOGISTICA ----
-  { id: 27, cat: 'Tavola e Logistica',  name: 'Set tavola completo',                          desc: '100 piatti + 100 bicchieri + 200 tovaglioli + 3 pacchi salviette umidificate + 2 rotoli tovaglie di carta + 2 pennarelli per i nomi + sacchi spazzatura', max_slots: 1 },
-  { id: 28, cat: 'Tavola e Logistica',  name: 'Snack confezionati per allergie/intolleranze', desc: 'Dedicati a bimbi con allergie o intolleranze — segnalare specifica allergia',                                                            max_slots: 1 },
+  { id: 25, cat: 'Tavola e Logistica', name: 'Set tavola completo',                          desc: '100 piatti + 100 bicchieri + 200 tovaglioli + 3 pacchi salviette + 2 rotoli tovaglie di carta + 2 pennarelli + sacchi spazzatura',       max_quantity: 1, unit: 'set'         },
+  { id: 26, cat: 'Tavola e Logistica', name: 'Snack confezionati per allergie/intolleranze', desc: 'Dedicati a bimbi con allergie o intolleranze — segnalare specifica allergia',                                                            max_quantity: 1, unit: 'porzione'    },
 ];
 
 /* ============================================================
@@ -373,7 +371,7 @@ async function loadBookings() {
     currentBookings = {};
     rows.forEach(r => {
       if (!currentBookings[r.item_id]) currentBookings[r.item_id] = [];
-      currentBookings[r.item_id].push({ slot: r.slot, family: r.family_name, id: r.id });
+      currentBookings[r.item_id].push({ id: r.id, family: r.family_name, quantity: r.quantity });
     });
   } catch (err) {
     currentBookings = {};
@@ -403,22 +401,32 @@ function renderItemsList() {
     html += `<div class="cat-header">${esc(cat)}</div>`;
     ITEMS.filter(i => i.cat === cat).forEach(item => {
       const booked      = currentBookings[item.id] || [];
-      const totalBooked = booked.length;
-      const isFull      = totalBooked >= item.max_slots;
+      const bookedTotal = booked.reduce((sum, b) => sum + (b.quantity || 1), 0);
+      const remaining   = item.max_quantity - bookedTotal;
+      const isFull      = remaining <= 0;
 
-      const bookedHtml = booked.map(b =>
-        `<div class="item-booked">
-          <span>+ Famiglia ${esc(b.family)}</span>
+      /* Riga per ogni famiglia prenotata */
+      const bookedHtml = booked.map(b => {
+        const qty = b.quantity || 1;
+        const qtyLabel = item.max_quantity > 1
+          ? `: ${qty} ${qty === 1 ? item.unit : item.unit}`
+          : '';
+        return `<div class="item-booked">
+          <span>+ Famiglia ${esc(b.family)}${qtyLabel}</span>
           ${isAdmin ? `<button class="btn-del" onclick="deleteBookingRow(${b.id})" title="Elimina prenotazione">×</button>` : ''}
-        </div>`
-      ).join('');
+        </div>`;
+      }).join('');
+
+      /* Barra stato quantità (solo se max > 1) */
+      const qtyBarHtml = item.max_quantity > 1
+        ? `<div class="item-qty-bar">${bookedTotal} su ${item.max_quantity} ${item.unit}${item.max_quantity !== 1 ? (item.unit.endsWith('a') ? 'e' : item.unit.endsWith('o') ? 'i' : '') : ''} prenotate</div>`
+        : '';
 
       let actionHtml;
       if (isFull) {
         actionHtml = `<span class="item-full-txt">Completo</span>`;
       } else {
-        const free  = item.max_slots - totalBooked;
-        const label = item.max_slots > 1 ? `Prenota (${free})` : 'Prenota';
+        const label = item.max_quantity > 1 ? `Prenota<br><small>${remaining} rimanenti</small>` : 'Prenota';
         actionHtml  = `<button class="btn-prenota" onclick="openBookingDialog(${item.id})">${label}</button>`;
       }
 
@@ -428,6 +436,7 @@ function renderItemsList() {
           <div class="item-info">
             <div class="item-name">${esc(item.name)}</div>
             <div class="item-desc">${esc(item.desc)}</div>
+            ${qtyBarHtml}
             ${bookedHtml}
           </div>
           <div class="item-action">${actionHtml}</div>
@@ -453,9 +462,42 @@ let currentBookingItemId = null;
 function openBookingDialog(itemId) {
   currentBookingItemId = itemId;
   const item = ITEMS.find(i => i.id === itemId);
-  document.getElementById('booking-item-name').textContent = item ? item.name : '';
+  if (!item) return;
+
+  const booked      = currentBookings[item.id] || [];
+  const bookedTotal = booked.reduce((sum, b) => sum + (b.quantity || 1), 0);
+  const remaining   = item.max_quantity - bookedTotal;
+
+  document.getElementById('booking-item-name').textContent = item.name;
   document.getElementById('booking-name-input').value = '';
   document.getElementById('booking-error').classList.add('hidden');
+
+  /* Qty info */
+  const qtyInfo = document.getElementById('booking-qty-info');
+  if (qtyInfo) {
+    if (item.max_quantity > 1) {
+      qtyInfo.textContent = `Totale: ${item.max_quantity} ${item.unit} — Già prenotate: ${bookedTotal} — Rimangono: ${remaining}`;
+      qtyInfo.classList.remove('hidden');
+    } else {
+      qtyInfo.classList.add('hidden');
+    }
+  }
+
+  /* Qty input */
+  const qtyWrap  = document.getElementById('booking-qty-wrap');
+  const qtyInput = document.getElementById('booking-qty-input');
+  if (qtyWrap && qtyInput) {
+    if (item.max_quantity > 1) {
+      qtyInput.max   = remaining;
+      qtyInput.min   = 1;
+      qtyInput.value = 1;
+      qtyWrap.classList.remove('hidden');
+    } else {
+      qtyWrap.classList.add('hidden');
+      qtyInput.value = 1;
+    }
+  }
+
   const btn = document.getElementById('booking-confirm');
   btn.disabled    = false;
   btn.textContent = 'Conferma';
@@ -469,32 +511,50 @@ function closeBookingDialog() {
 }
 
 async function confirmBooking() {
-  const input   = document.getElementById('booking-name-input');
-  const errorEl = document.getElementById('booking-error');
-  const btn     = document.getElementById('booking-confirm');
-  const name    = input.value.trim();
+  const input    = document.getElementById('booking-name-input');
+  const qtyInput = document.getElementById('booking-qty-input');
+  const errorEl  = document.getElementById('booking-error');
+  const btn      = document.getElementById('booking-confirm');
+  const name     = input.value.trim();
 
   errorEl.classList.add('hidden');
 
   if (!name) {
-    errorEl.textContent = 'Inserisci il tuo cognome prima di confermare.';
+    errorEl.textContent = 'Inserisci il cognome del bambino prima di confermare.';
     errorEl.classList.remove('hidden');
     input.focus();
     return;
   }
 
+  const item = ITEMS.find(i => i.id === currentBookingItemId);
+  if (!item) return;
+
+  const booked      = currentBookings[item.id] || [];
+  const bookedTotal = booked.reduce((sum, b) => sum + (b.quantity || 1), 0);
+  const remaining   = item.max_quantity - bookedTotal;
+
+  const qtyWrap = document.getElementById('booking-qty-wrap');
+  let qty = 1;
+  if (qtyWrap && !qtyWrap.classList.contains('hidden') && qtyInput) {
+    qty = parseInt(qtyInput.value, 10) || 1;
+    if (qty < 1 || qty > remaining) {
+      errorEl.textContent = `Quantità non valida. Puoi prenotare da 1 a ${remaining} ${item.unit}.`;
+      errorEl.classList.remove('hidden');
+      qtyInput.focus();
+      return;
+    }
+  }
+
   btn.disabled    = true;
   btn.textContent = 'In corso…';
 
-  const item = ITEMS.find(i => i.id === currentBookingItemId);
-
   try {
-    const result = await bookItem(currentBookingItemId, name, item ? item.max_slots : 1);
+    const result = await bookItemQty(currentBookingItemId, name, qty, item.max_quantity);
     if (result.success) {
       closeBookingDialog();
       await loadBookings();
     } else {
-      errorEl.textContent = 'Spiacente, questo posto e stato appena prenotato da un\'altra famiglia. La lista e stata aggiornata.';
+      errorEl.textContent = 'Spiacente, la quantità richiesta non è più disponibile. La lista è stata aggiornata.';
       errorEl.classList.remove('hidden');
       btn.disabled    = false;
       btn.textContent = 'Conferma';
@@ -559,6 +619,9 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('booking-cancel').addEventListener('click', closeBookingDialog);
   document.getElementById('booking-confirm').addEventListener('click', confirmBooking);
   document.getElementById('booking-name-input').addEventListener('keydown', e => {
+    if (e.key === 'Enter') confirmBooking();
+  });
+  document.getElementById('booking-qty-input').addEventListener('keydown', e => {
     if (e.key === 'Enter') confirmBooking();
   });
 

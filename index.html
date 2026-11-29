@@ -115,8 +115,13 @@
     <div class="booking-box">
       <h3 id="booking-dialog-title">Prenota questo articolo</h3>
       <p id="booking-item-name"></p>
-      <label for="booking-name-input">Il tuo cognome:</label>
+      <div id="booking-qty-info" class="booking-qty-info hidden"></div>
+      <label for="booking-name-input">Cognome del bambino:</label>
       <input type="text" id="booking-name-input" maxlength="60" placeholder="es. Rossi" autocomplete="family-name">
+      <div id="booking-qty-wrap" class="hidden">
+        <label for="booking-qty-input">Quante ne porti?</label>
+        <input type="number" id="booking-qty-input" min="1" value="1">
+      </div>
       <div class="booking-actions">
         <button id="booking-cancel"  class="btn btn-sec">Annulla</button>
         <button id="booking-confirm" class="btn btn-pri">Conferma</button>
