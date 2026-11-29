@@ -326,7 +326,8 @@ async function loadBookings() {
     if (listEl) {
       const banner = document.createElement('div');
       banner.style.cssText = 'font-size:0.78rem;color:var(--red);background:var(--red-bg);padding:8px 12px;border-radius:8px;margin-bottom:12px;';
-      banner.textContent = 'Attenzione: impossibile caricare le prenotazioni esistenti. La lista e visibile ma lo stato potrebbe non essere aggiornato.';
+      const detail = err?.message || err?.code || (typeof err === 'string' ? err : JSON.stringify(err));
+      banner.textContent = `Attenzione: impossibile caricare le prenotazioni (${detail || 'errore sconosciuto'}). La lista è visibile ma lo stato potrebbe non essere aggiornato.`;
       listEl.prepend(banner);
     }
   }
@@ -435,7 +436,8 @@ async function confirmBooking() {
       await loadBookings();
     }
   } catch (err) {
-    errorEl.textContent = 'Errore di connessione. Controlla la rete e riprova.';
+    const detail = err?.message || err?.code || (typeof err === 'string' ? err : JSON.stringify(err));
+    errorEl.textContent = `Errore: ${detail || 'sconosciuto'}`;
     errorEl.classList.remove('hidden');
     btn.disabled    = false;
     btn.textContent = 'Conferma';
