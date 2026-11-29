@@ -166,6 +166,11 @@ let countdownTimer   = null;
 let bookingPollTimer = null;
 
 function openModal(type) {
+  if (type === 'presepe') {
+    window.open(SONDAGGIO_WA_LINK, '_blank', 'noopener,noreferrer');
+    return;
+  }
+
   const overlay = document.getElementById('modal-overlay');
   const content = document.getElementById('modal-content');
 

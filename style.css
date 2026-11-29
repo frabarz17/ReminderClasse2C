@@ -2,32 +2,32 @@
    VARIABILI
    ============================================================ */
 :root {
-  --bg:               #E9E5DC;
+  --bg:               #EAE4D8;
 
   /* Card dark */
-  --c-dark-green:     #0C1E12;
-  --c-dark-red:       #190C0F;
+  --c-dark-green:     #1C3D28;   /* verde foresta profondo */
+  --c-dark-red:       #3A1522;   /* bordeaux / vino */
 
   /* Card light */
-  --c-light:          #FFFFFF;
+  --c-light:          #FFFDF8;   /* bianco caldo */
 
   /* Testo su card chiare */
   --txt:              #111111;
-  --txt-muted:        #888880;
+  --txt-muted:        #8A8678;
 
   /* Testo su card scure */
-  --txt-inv:          rgba(255,255,255,0.88);
-  --txt-inv-muted:    rgba(255,255,255,0.38);
+  --txt-inv:          rgba(255,255,255,0.92);
+  --txt-inv-muted:    rgba(255,255,255,0.45);
 
-  /* Numeri grandi */
-  --num-green:        #AEDAB8;   /* countdown su verde scuro */
-  --num-rose:         #D9ACAD;   /* data su rosso scuro */
+  /* Numeri / date grandi sulle card scure */
+  --num-green:        #A8D4B8;   /* salvia — su verde */
+  --num-rose:         #CEAAB8;   /* rosa antico — su bordeaux */
 
   /* UI / modali */
   --green:            #1E6638;
   --green-bg:         #EAF4EE;
-  --red:              #8C1E1E;
-  --red-bg:           #F9EAEA;
+  --red:              #8C2030;
+  --red-bg:           #F9EAED;
   --gold:             #9A7318;
   --gold-bg:          #FAF4E4;
   --border:           #DDD9D2;
@@ -98,19 +98,18 @@ main {
 
 @media (max-width: 640px) {
   .bento-grid {
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: auto auto;
-    gap: 9px;
-  }
-  .card { min-height: 170px; }
-}
-
-@media (max-width: 360px) {
-  .bento-grid {
     grid-template-columns: 1fr;
     grid-template-rows: auto;
+    gap: 11px;
   }
-  .card { min-height: 160px; }
+  .card--video,
+  .card--quota,
+  .card--portare,
+  .card--presepe {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .card { min-height: 190px; }
 }
 
 /* ============================================================
@@ -165,6 +164,32 @@ main {
 
 .card--video .card-eyebrow,
 .card--presepe .card-eyebrow { color: var(--txt-inv-muted); }
+
+/* Titolo card — visibile e leggibile */
+.card-title {
+  font-size: clamp(0.95rem, 2.4vw, 1.1rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.card--quota .card-title,
+.card--portare .card-title { color: var(--txt); }
+
+.card--video .card-title,
+.card--presepe .card-title { color: var(--txt-inv); }
+
+/* Data prominente sulla card ("30 Nov", "19 Dic") */
+.card-date {
+  font-size: clamp(1.5rem, 4vw, 2.2rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1;
+  margin-bottom: 7px;
+}
+
+.card--video .card-date   { color: var(--num-green); }
+.card--presepe .card-date { color: var(--num-rose); }
 
 /* Body: occupa lo spazio centrale */
 .card-body {
