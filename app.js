@@ -320,12 +320,17 @@ async function loadBookings() {
       if (!currentBookings[r.item_id]) currentBookings[r.item_id] = [];
       currentBookings[r.item_id].push({ slot: r.slot, family: r.family_name });
     });
-    renderItemsList();
   } catch (err) {
+    currentBookings = {};
     const listEl = document.getElementById('items-list');
-    if (listEl) listEl.innerHTML =
-      '<div class="list-loading" style="color:var(--red);">Errore di connessione. Riprova tra qualche momento.</div>';
+    if (listEl) {
+      const banner = document.createElement('div');
+      banner.style.cssText = 'font-size:0.78rem;color:var(--red);background:var(--red-bg);padding:8px 12px;border-radius:8px;margin-bottom:12px;';
+      banner.textContent = 'Attenzione: impossibile caricare le prenotazioni esistenti. La lista e visibile ma lo stato potrebbe non essere aggiornato.';
+      listEl.prepend(banner);
+    }
   }
+  renderItemsList();
 
   if (bookingPollTimer) clearInterval(bookingPollTimer);
   bookingPollTimer = setInterval(loadBookings, 30000);
