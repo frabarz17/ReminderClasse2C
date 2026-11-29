@@ -234,7 +234,7 @@ function renderVideoModal() {
       </li>
       <li>
         <span class="step-n">2</span>
-        <span>Il bambino/a puo dire liberamente: <em>"Buon Natale maestre!", "Tanti auguri!" o "Buone feste!"</em></span>
+        <span>Il bambino/a può dire quello che vuole, ad esempio: <em>"Buon Natale maestre!", "Tanti auguri!" o "Buone feste!"</em></span>
       </li>
       <li>
         <span class="step-n">3</span>
