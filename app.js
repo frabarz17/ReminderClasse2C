@@ -20,7 +20,7 @@ const SVG_WA = `<svg role="img" aria-hidden="true" viewBox="0 0 24 24" width="18
 /* ============================================================
    ADMIN
    ============================================================ */
-const ADMIN_PASSWORD = '';
+const ADMIN_PASSWORD = 'SecondaC2026';
 let isAdmin = false;
 
 function openAdminDialog() {

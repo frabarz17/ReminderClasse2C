@@ -2,8 +2,8 @@
    SUPABASE — configurazione
    ============================================================ */
 
-const SUPABASE_URL      = '';
-const SUPABASE_ANON_KEY = '';
+const SUPABASE_URL      = 'https://kyznkscrufgsmokexfxg.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_nJQoZjksrFD_C_RFpOFvUQ_oKCHWOyx';
 
 const { createClient } = supabase;
 const supabaseClient = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
