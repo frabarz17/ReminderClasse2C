@@ -207,6 +207,7 @@ main {
 
 .card--video .card-date   { color: var(--num-green); }
 .card--presepe .card-date { color: var(--num-rose); }
+.card--portare .card-date { color: var(--green); }
 
 /* Body: occupa lo spazio centrale */
 .card-body {
