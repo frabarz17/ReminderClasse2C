@@ -12,7 +12,7 @@ const supabaseClient = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 async function fetchAllBookings() {
   const { data, error } = await supabaseClient
     .from('bookings')
-    .select('id, item_id, family_name, quantity')
+    .select('id, item_id, family_name, quantity, note')
     .order('booked_at', { ascending: true });
 
   if (error) throw error;
@@ -23,12 +23,13 @@ async function fetchAllBookings() {
    La funzione SQL controlla la capienza prima di inserire,
    eliminando race condition tra prenotazioni simultanee.
    Ritorna { success: true } oppure { success: false, reason: 'full' } */
-async function bookItemQty(itemId, familyName, qty, maxQty) {
+async function bookItemQty(itemId, familyName, qty, maxQty, note = null) {
   const { data, error } = await supabaseClient.rpc('book_item_qty', {
     p_item_id:     itemId,
     p_family_name: familyName,
     p_quantity:    qty,
     p_max_qty:     maxQty,
+    p_note:        note,
   });
   if (error) throw error;
   return { success: data === 'ok', reason: data === 'full' ? 'full' : undefined };

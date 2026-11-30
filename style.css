@@ -895,7 +895,7 @@ a.pay-row:hover { background: var(--border); }
   margin-bottom: 5px;
 }
 
-.booking-box input[type="number"] {
+.booking-box select {
   width: 100%;
   padding: 10px 11px;
   border: 1.5px solid var(--border);
@@ -904,10 +904,60 @@ a.pay-row:hover { background: var(--border); }
   font-size: 1rem;
   outline: none;
   color: var(--txt);
+  background: white;
+  cursor: pointer;
   transition: border-color 0.14s;
 }
 
-.booking-box input[type="number"]:focus { border-color: var(--green); }
+.booking-box select:focus { border-color: var(--green); }
+
+#booking-subtypes {
+  margin-bottom: 13px;
+}
+
+.subtype-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.subtype-row label {
+  margin-bottom: 0;
+  font-size: 0.84rem;
+  font-weight: 600;
+  flex: 1;
+}
+
+.subtype-row input[type="number"] {
+  width: 70px;
+  padding: 8px 10px;
+  border: 1.5px solid var(--border);
+  border-radius: 9px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1rem;
+  outline: none;
+  color: var(--txt);
+  text-align: center;
+  transition: border-color 0.14s;
+}
+
+.subtype-row input[type="number"]:focus { border-color: var(--green); }
+
+.subtype-total {
+  font-size: 0.78rem;
+  color: var(--green);
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+.item-note {
+  font-size: 0.70rem;
+  color: var(--txt-muted);
+  margin-top: 2px;
+  padding-left: 2px;
+}
 
 .booking-box label {
   display: block;
