@@ -66,7 +66,7 @@ async function deleteBookingRow(bookingId) {
 /* ============================================================
    SCADENZE
    ============================================================ */
-const DEADLINE_VIDEO = new Date('2026-11-30T23:59:59');
+const DEADLINE_VIDEO = new Date('2026-12-02T23:59:59');
 const DEADLINE_QUOTA = new Date('2026-12-04T23:59:59');
 
 /* ============================================================
@@ -220,7 +220,7 @@ function renderVideoModal() {
 
   return `
     <h2 class="modal-title">Video Auguri di Natale</h2>
-    <p class="modal-sub">Scadenza: <strong>30 novembre 2026</strong></p>
+    <p class="modal-sub">Scadenza: <strong>2 dicembre 2026</strong></p>
 
     ${countdownHtml}
 
