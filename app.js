@@ -650,12 +650,13 @@ function renderPresepeModal() {
     <p class="presepe-month">Dicembre 2026</p>
 
     <p style="font-size:0.9rem;line-height:1.65;margin-bottom:1.4rem;">
-      Alcuni turni del Presepe Vivente sono ancora <strong>poco coperti</strong>.
-      Se non lo hai ancora fatto, rispondi al sondaggio nel gruppo WhatsApp per confermare la tua disponibilita!
+      Per il Presepe Vivente cerchiamo volontari disponibili ad aiutare nelle attività di
+      <strong>montaggio, vendita biglietti e smontaggio</strong>.
+      Rispondi al sondaggio su WhatsApp per indicare in quali turni sei disponibile!
     </p>
 
     <a href="${SONDAGGIO_WA_LINK}" class="btn btn-wa btn-full" target="_blank" rel="noopener noreferrer">
-      ${SVG_WA} Rispondi al sondaggio WhatsApp
+      ${SVG_WA} Indica la tua disponibilità su WhatsApp
     </a>
   `;
 }
