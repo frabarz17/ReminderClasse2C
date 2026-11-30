@@ -8,10 +8,10 @@ Il sito è composto da quattro card in layout bento grid:
 
 | Card | Contenuto | Scadenza |
 |---|---|---|
-| **Manda il video** | Istruzioni + countdown + link WhatsApp a Michela | 30 Novembre |
+| **Manda il video** | Istruzioni + countdown + link WhatsApp a Michela | 2 Dicembre |
 | **Quota Merenda Natalizia** | €20 — metodi di pagamento (Satispay, PayPal, Revolut, contanti) | 4 Dicembre |
-| **Organizzazione merenda natalizia** | Lista 26 articoli prenotabili a quantità variabile *(temporaneamente nascosta)* | Festa 12 Dicembre |
-| **Presepe** | Link diretto al sondaggio WhatsApp | 19 Dicembre |
+| **Organizzazione merenda natalizia** | Lista 24 articoli prenotabili a blocchi con sub-tipo per snack | Festa 12 Dicembre |
+| **Presepe** | Volontari per montaggio/vendita/smontaggio — link sondaggio WhatsApp | 19 Dicembre |
 
 ## Stack tecnico
 
@@ -61,25 +61,28 @@ CREATE TABLE bookings (
   item_id     INTEGER NOT NULL,
   family_name TEXT    NOT NULL,
   quantity    INTEGER NOT NULL DEFAULT 1,
+  note        TEXT,
   booked_at   TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
 -- RLS
 ALTER TABLE bookings ENABLE ROW LEVEL SECURITY;
-CREATE POLICY "Lettura pubblica"    ON bookings FOR SELECT USING (true);
+CREATE POLICY "Lettura pubblica"     ON bookings FOR SELECT USING (true);
 CREATE POLICY "Inserimento pubblico" ON bookings FOR INSERT WITH CHECK (true);
-CREATE POLICY "Cancellazione admin" ON bookings FOR DELETE USING (true);
+CREATE POLICY "Cancellazione admin"  ON bookings FOR DELETE USING (true);
 
 -- Permessi
 GRANT SELECT, INSERT ON bookings TO anon;
 GRANT USAGE ON SEQUENCE bookings_id_seq TO anon;
 
--- Funzione atomica per prenotazione a quantità (evita race condition)
+-- Funzione atomica per prenotazione a blocchi (evita race condition)
+-- note: JSON opzionale con composizione sub-tipo (es. snack secchi, pop-corn)
 CREATE OR REPLACE FUNCTION book_item_qty(
   p_item_id     INTEGER,
   p_family_name TEXT,
   p_quantity    INTEGER,
-  p_max_qty     INTEGER
+  p_max_qty     INTEGER,
+  p_note        TEXT DEFAULT NULL
 ) RETURNS TEXT LANGUAGE plpgsql SECURITY DEFINER AS $$
 DECLARE current_booked INTEGER;
 BEGIN
@@ -88,8 +91,8 @@ BEGIN
   IF current_booked + p_quantity > p_max_qty THEN
     RETURN 'full';
   END IF;
-  INSERT INTO bookings (item_id, family_name, quantity)
-  VALUES (p_item_id, p_family_name, p_quantity);
+  INSERT INTO bookings (item_id, family_name, quantity, note)
+  VALUES (p_item_id, p_family_name, p_quantity, p_note);
   RETURN 'ok';
 END;
 $$;
@@ -107,33 +110,26 @@ NOTIFY pgrst, 'reload schema';
 
 Il progetto è collegato a Vercel via GitHub. Ogni push su `main` fa scattare un deploy automatico. Non è necessaria nessuna configurazione aggiuntiva — è un sito completamente statico.
 
-## Riattivare il box prenotazioni
+## Nascondere/riattivare il box prenotazioni
 
-Quando si vuole riaprire le prenotazioni:
+Per **nascondere** temporaneamente il box merenda (es. in attesa di apertura ufficiale):
 
-1. Reinserire le credenziali in `supabase-client.js` e `app.js` (vedere sezione Setup)
-2. In `index.html`, rimuovere `style="display:none"` dalla card--portare:
-   ```html
-   <article class="card card--portare" ... style="display:none">
-   ```
-   diventa:
-   ```html
-   <article class="card card--portare" ...>
-   ```
-3. In `style.css`, la card--presepe tornerà automaticamente alla sua posizione originale (col 2, row 2) — aggiornare se necessario:
-   ```css
-   .card--presepe { grid-column: 2; grid-row: 2; }
-   ```
+1. In `index.html`, aggiungere `style="display:none"` alla card--portare
+2. In `style.css`, cambiare `.card--presepe` a `grid-column: 1 / -1` per riempire la riga
+3. Svuotare le credenziali in `supabase-client.js` e `app.js` se si vuole rimuoverle dal codice pubblico
+
+Per **riattivare**: operazioni inverse + reinserire le credenziali.
 
 ## Sistema di prenotazione
 
-La lista articoli (26 voci in 4 categorie) supporta prenotazioni a **quantità variabile**:
+La lista articoli (**24 voci** in 4 categorie) supporta prenotazioni a **blocchi**:
 
-- Ogni articolo ha un `max_quantity` e un'unità di misura (`teglia`, `busta`, `confezione`, ecc.)
-- Una famiglia può prenotare una quantità parziale (es. 1 teglia su 2 disponibili)
-- La lista mostra in tempo reale quante unità sono prenotate e quante rimangono
-- La prenotazione avviene tramite una funzione SQL atomica (`book_item_qty`) che gestisce le race condition
+- Ogni articolo ha `max_quantity`, `block_size` e `unit_plural` per la visualizzazione corretta
+- La quantità prenotabile è sempre un multiplo di `block_size` (es. pizzette: blocchi da 20; prosecco: blocchi da 3)
+- La select nel dialog mostra solo le opzioni disponibili in base al rimanente
+- **Item 9 e 10** (Snack secchi, Pop-corn): input separati per sub-tipo (Taralli/Grissini/Salatini; Pop-corn/Patatine) — la composizione viene salvata come JSON nel campo `note` e mostrata nella lista
 - La lista si aggiorna automaticamente ogni 30 secondi
+- La prenotazione avviene tramite la funzione SQL atomica `book_item_qty` che previene race condition
 
 ### Accesso admin (rappresentanti)
 
