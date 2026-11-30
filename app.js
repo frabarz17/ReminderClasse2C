@@ -442,9 +442,7 @@ function renderItemsList() {
         actionHtml = `<button class="btn-prenota" onclick="openBookingDialog(${item.id})">Prenota</button>`;
       } else {
         const remBlocks = Math.floor(remaining / item.block_size);
-        const remLabel  = remBlocks === 1
-          ? `1 ${item.unit} rimasta`
-          : `${remBlocks} rimaste`;
+        const remLabel  = remBlocks === 1 ? '1 rimasta' : `${remBlocks} rimaste`;
         actionHtml = `<button class="btn-prenota" onclick="openBookingDialog(${item.id})">Prenota<br><small>${remLabel}</small></button>`;
       }
 
